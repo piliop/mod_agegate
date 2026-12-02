@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_AGEGATE</name>
+    <version>1.1.1</version>
+    <description>MOD_AGEGATE_XML_DESCRIPTION</description>
+    <namespace path="src">Acme\Module\AgeGate</namespace>
+    <files>
+        <filename module="mod_agegate">mod_agegate.php</filename>
+        <folder>tmpl</folder>
+    </files>
+    <media destination="mod_agegate" folder="media">
+        <folder>css</folder>
+        <folder>js</folder>
+    </media>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/mod_agegate.ini</language>
+        <language tag="en-GB">en-GB/mod_agegate.sys.ini</language>
+        <language tag="el-GR">el-GR/mod_agegate.ini</language>
+        <language tag="el-GR">el-GR/mod_agegate.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="choice_days"
+                    type="number"
+                    label="MOD_AGEGATE_FIELD_CHOICE_DAYS_LABEL"
+                    description="MOD_AGEGATE_FIELD_CHOICE_DAYS_DESC"
+                    default="10"
+                    min="1"
+                    max="365"
+                    step="1"
+                    filter="integer"
+                    required="true"
+                />
+                <field
+                    name="minimum_age"
+                    type="number"
+                    label="MOD_AGEGATE_FIELD_MINIMUM_AGE_LABEL"
+                    description="MOD_AGEGATE_FIELD_MINIMUM_AGE_DESC"
+                    default="18"
+                    min="1"
+                    max="120"
+                    step="1"
+                    filter="integer"
+                    required="true"
+                />
+                <field
+                    name="underage_action"
+                    type="list"
+                    label="MOD_AGEGATE_FIELD_UNDERAGE_ACTION_LABEL"
+                    description="MOD_AGEGATE_FIELD_UNDERAGE_ACTION_DESC"
+                    default="redirect"
+                >
+                    <option value="redirect">MOD_AGEGATE_FIELD_UNDERAGE_ACTION_REDIRECT</option>
+                    <option value="block">MOD_AGEGATE_FIELD_UNDERAGE_ACTION_BLOCK</option>
+                </field>
+                <field
+                    name="redirect_url"
+                    type="url"
+                    label="MOD_AGEGATE_FIELD_REDIRECT_URL_LABEL"
+                    description="MOD_AGEGATE_FIELD_REDIRECT_URL_DESC"
+                    filter="url"
+                    hint="https://example.com/underage"
+                />
+                <field
+                    name="disclaimer"
+                    type="textarea"
+                    label="MOD_AGEGATE_FIELD_DISCLAIMER_LABEL"
+                    description="MOD_AGEGATE_FIELD_DISCLAIMER_DESC"
+                    rows="4"
+                />
+            </fieldset>
+        </fields>
+    </config>
+</extension>
