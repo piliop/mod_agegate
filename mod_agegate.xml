@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension type="module" client="site" method="upgrade">
     <name>MOD_AGEGATE</name>
-    <version>1.1.1</version>
+    <version>1.0.0</version>
     <description>MOD_AGEGATE_XML_DESCRIPTION</description>
     <namespace path="src">Acme\Module\AgeGate</namespace>
     <files>
